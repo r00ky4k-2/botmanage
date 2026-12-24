@@ -16,6 +16,7 @@ public sealed class BotInventory
         value is { Length: 17 } && value.StartsWith("7656119", StringComparison.Ordinal) &&
         value.All(char.IsAsciiDigit);
 
+    public string ExportId { get; } = Guid.NewGuid().ToString("D");
     public string BotSteamId { get; }
     public DateTimeOffset ObservedAt { get; }
     public int? ExpectedCount { get; }
@@ -60,7 +61,7 @@ public sealed class BotInventory
 
     public string ToJson() => CheckSize(JsonSerializer.Serialize(new
     {
-        botSteamId = BotSteamId, observedAt = UtcTime, expectedCount = ExpectedCount,
+        botSteamId = BotSteamId, exportId = ExportId, observedAt = UtcTime, expectedCount = ExpectedCount,
         complete = Complete, items = Items
     }, new JsonSerializerOptions(JsonSerializerDefaults.Web)));
 

@@ -34,6 +34,7 @@ if (args.Length == 1)
     File.WriteAllText(Path.Combine(args[0], "sample.csv"), list.ToCsv());
 }
 Console.WriteLine("16 synthetic inventory export checks passed");
+await DraftIntakeChecks.Run();
 
 static void Check(bool condition, string name)
 {

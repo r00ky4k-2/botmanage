@@ -38,7 +38,8 @@ public partial class MainWindow
 
 internal sealed class InventoryExportWindow : Window
 {
-    internal InventoryExportWindow(IReadOnlyList<BotInventory> lists)
+    internal InventoryExportWindow(IReadOnlyList<BotInventory> lists, DraftIntakeClient? draftClient = null,
+        string? draftDirectory = null)
     {
         Title = "Выгрузка инвентаря Crystal Lab";
         Width = 830;
@@ -59,6 +60,9 @@ internal sealed class InventoryExportWindow : Window
         header.Children.Add(summary);
         var buttons = new WrapPanel { Margin = new Thickness(0, 0, 0, 10) };
         header.Children.Add(buttons);
+        var site = new DraftIntakeSection(draftClient, draftDirectory);
+        header.Children.Add(site);
+        Closed += (_, _) => site.Dispose();
         DockPanel.SetDock(header, Dock.Top);
         panel.Children.Add(header);
         var rows = new ListView();
@@ -86,6 +90,7 @@ internal sealed class InventoryExportWindow : Window
         {
             var list = bots.SelectedItem as BotInventory;
             rows.ItemsSource = list?.Items;
+            site.SetList(list);
             json.IsEnabled = csv.IsEnabled = list is not null;
             summary.Text = list is null
                 ? "Нет списков, полученных в этом запуске. Сначала откройте инвентарь нужного бота."
