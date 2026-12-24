@@ -1,0 +1,1 @@
+BotManage synthetic update fixture. This is inert test data.

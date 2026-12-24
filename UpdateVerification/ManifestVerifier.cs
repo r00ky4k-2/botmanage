@@ -15,9 +15,6 @@ public sealed class ManifestVerifier
 {
     public const int MaxManifestBytes = 4096;
     public const long MaxPackageBytes = 512L * 1024 * 1024;
-    private static readonly Regex VersionPattern = new(
-        @"\A(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\z",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private static readonly Regex HashPattern = new(@"\A[0-9a-f]{64}\z",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private readonly byte[]? publicKey;
@@ -29,7 +26,7 @@ public sealed class ManifestVerifier
     }
 
     // Only the synthetic test assembly can supply a temporary test key.
-    internal ManifestVerifier(byte[] testPublicKey) => publicKey = testPublicKey.ToArray();
+    internal ManifestVerifier(byte[]? testPublicKey) => publicKey = testPublicKey?.ToArray();
 
     /// <param name="installedVersion">Version of the trusted installed application.</param>
     /// <param name="highestAcceptedVersion">Trusted persisted high-water mark, or installed version on first install.</param>
@@ -52,8 +49,8 @@ public sealed class ManifestVerifier
             throw new CryptographicException("Manifest signature is invalid.");
 
         var parsed = Parse(manifest);
-        var candidate = ParseVersion(parsed.Version);
-        if (candidate <= ParseVersion(installedVersion) || candidate <= ParseVersion(highestAcceptedVersion))
+        var candidate = ReleaseVersion.Parse(parsed.Version);
+        if (candidate <= ReleaseVersion.Parse(installedVersion) || candidate <= ReleaseVersion.Parse(highestAcceptedVersion))
             throw new InvalidDataException("Update is not newer than the trusted version floor.");
 
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -72,13 +69,6 @@ public sealed class ManifestVerifier
         return parsed;
     }
 
-    private static Version ParseVersion(string? text)
-    {
-        if (text is null || !VersionPattern.IsMatch(text)) throw new InvalidDataException("Invalid version.");
-        var parts = text.Split('.').Select(x => int.Parse(x, CultureInfo.InvariantCulture)).ToArray();
-        return new Version(parts[0], parts[1], parts[2]);
-    }
-
     private static VerifiedManifest Parse(byte[] bytes)
     {
         try
@@ -94,7 +84,7 @@ public sealed class ManifestVerifier
             var target = fields["target"].GetString();
             var digest = fields["sha256"].GetString();
             var size = fields["size"].GetInt64();
-            ParseVersion(version);
+            ReleaseVersion.Parse(version);
             if (target != "win-x64" || digest is null || !HashPattern.IsMatch(digest) || size is < 1 or > MaxPackageBytes)
                 throw new InvalidDataException("Invalid manifest values.");
             return new VerifiedManifest(version!, target, size, digest);
