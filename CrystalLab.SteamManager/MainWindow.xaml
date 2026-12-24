@@ -92,6 +92,7 @@
               BorderThickness="1" CornerRadius="12" Padding="14">
         <DockPanel LastChildFill="True">
           <StackPanel DockPanel.Dock="Top">
+            <Button x:Name="ExportInventoryButton" Content="Выгрузки инвентаря" Click="ExportInventory_Click" Margin="0,0,0,10"/>
             <TextBlock Text="Аккаунты" FontSize="19" FontWeight="SemiBold"/>
             <Border Height="2" Width="42" HorizontalAlignment="Left" Background="{StaticResource AccentBrush}" Margin="0,8,0,12"/>
             <Button Content="+ Добавить аккаунт" Margin="0,0,0,14" Click="AddBot_Click"

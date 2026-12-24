@@ -73,10 +73,12 @@ public partial class MainWindow : Window
 
         try
         {
+            var displayedSteamId = selected.SteamId;
             StatusText.Text = "Загружаем инвентарь CS2 из Steam…";
             InventorySubtitle.Text = "Запрос к Steam Community Inventory…";
             var steamCookie = await _steam.GetWebCookieAsync(selected.Account.LocalId);
             var items = await _inventory.GetCs2InventoryAsync(selected.Account.SteamId64, steamCookie);
+            if (!ReferenceEquals(AccountsList.SelectedItem, selected) || selected.SteamId != displayedSteamId) return;
             InventoryItems.Clear();
             foreach (var item in items)
             {
@@ -85,6 +87,7 @@ public partial class MainWindow : Window
                 InventoryItems.Add(vm);
             }
             UpdateSelectionCount();
+            CaptureDisplayedInventory(displayedSteamId);
             InventorySubtitle.Text = $"SteamID64: {selected.Account.SteamId64}. Загружено предметов: {items.Count}.";
             StatusText.Text = items.Count == 0 ? "Инвентарь пуст или Steam не вернул предметы." : $"Загружено предметов: {items.Count}.";
         }
