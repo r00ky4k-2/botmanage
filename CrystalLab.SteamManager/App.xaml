@@ -3,18 +3,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
   <Application.Resources>
-    <SolidColorBrush x:Key="WindowBackground" Color="#0B141D"/>
-    <SolidColorBrush x:Key="PanelBackground" Color="#14222E"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#63DFD2"/>
-    <SolidColorBrush x:Key="MutedBrush" Color="#A0B4C2"/>
-    <SolidColorBrush x:Key="LineBrush" Color="#29404F"/>
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#1A2C38"/>
-    <SolidColorBrush x:Key="InputBrush" Color="#101D27"/>
-    <SolidColorBrush x:Key="TextBrush" Color="#EAF5FA"/>
+    <SolidColorBrush x:Key="WindowBackground" Color="#090F18"/>
+    <SolidColorBrush x:Key="PanelBackground" Color="#111E2A"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#64E2F2"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#A7BBCB"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#304657"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1A303F"/>
+    <SolidColorBrush x:Key="InputBrush" Color="#0C1822"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#ECF7FC"/>
     <LinearGradientBrush x:Key="CardSurface" StartPoint="0,0" EndPoint="1,1">
-      <GradientStop Color="#1C3440" Offset="0"/>
-      <GradientStop Color="#182A36" Offset="1"/>
+      <GradientStop Color="#203B4C" Offset="0"/>
+      <GradientStop Color="#152633" Offset="1"/>
     </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HeaderSurface" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#1C3445" Offset="0"/>
+      <GradientStop Color="#101D29" Offset="0.72"/>
+      <GradientStop Color="#10232F" Offset="1"/>
+    </LinearGradientBrush>
+    <Style x:Key="SectionLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
     <Style TargetType="Button">
       <Setter Property="Padding" Value="14,9"/>
       <Setter Property="Margin" Value="0,0,8,0"/>
@@ -35,6 +45,9 @@
               <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="Surface" Property="Opacity" Value=".82"/>
               </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Surface" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+              </Trigger>
               <Trigger Property="IsPressed" Value="True">
                 <Setter TargetName="Surface" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
               </Trigger>
@@ -47,9 +60,9 @@
       </Setter>
     </Style>
     <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="#20554F"/>
-      <Setter Property="BorderBrush" Value="#3A9388"/>
-      <Setter Property="Foreground" Value="#ADFFF1"/>
+      <Setter Property="Background" Value="#174758"/>
+      <Setter Property="BorderBrush" Value="#3895A9"/>
+      <Setter Property="Foreground" Value="#B9F6FF"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style TargetType="TextBox">
@@ -58,12 +71,22 @@
       <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
       <Setter Property="Padding" Value="9,7"/>
       <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}"/>
+      <Style.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Trigger>
+      </Style.Triggers>
     </Style>
     <Style TargetType="PasswordBox">
       <Setter Property="Background" Value="{StaticResource InputBrush}"/>
       <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
       <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
       <Setter Property="Padding" Value="9,7"/>
+      <Style.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Trigger>
+      </Style.Triggers>
     </Style>
   </Application.Resources>
 </Application>
